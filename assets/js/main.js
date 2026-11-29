@@ -228,7 +228,9 @@
     var dapurkuStartLinks = document.querySelectorAll('[data-dapurku-start]');
 
     if (dapurkuStartLinks.length) {
-        var isAndroid = /Android/i.test(navigator.userAgent);
+        var ua = navigator.userAgent || '';
+        var platform = navigator.userAgentData && navigator.userAgentData.platform ? navigator.userAgentData.platform : '';
+        var isAndroid = /Android/i.test(ua) || /Android/i.test(platform);
         var downloadModalEl = document.getElementById('dapurku-download-modal');
         var downloadModalTimer;
 
@@ -246,10 +248,15 @@
         dapurkuStartLinks.forEach(function (link) {
             if (isAndroid) {
                 var label = link.querySelector('.dk-start-label');
-                var icon = link.querySelector('.dk-start-icon');
+                var icon = link.querySelector('.dk-start-icon') || link.querySelector('use');
 
-                if (label) label.textContent = 'Download latest .apk';
-                if (icon) icon.setAttribute('href', '#icon-download');
+                if (label) {
+                    label.textContent = 'Download latest .apk';
+                    if (icon) icon.setAttribute('href', '#icon-download');
+                } else {
+                    // Older cached markup may not have the label span yet.
+                    link.innerHTML = 'Download latest .apk <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>';
+                }
 
                 link.setAttribute('href', 'app/DapurKu.apk');
                 link.setAttribute('download', 'DapurKu.apk');
