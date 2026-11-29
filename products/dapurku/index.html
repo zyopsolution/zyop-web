@@ -128,6 +128,7 @@
         <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.6L20 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3Z"/></symbol>
         <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 7.6 8 9 4.6-1.4 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></symbol>
     </svg>
 
     <!-- HEADER -->
@@ -176,7 +177,7 @@
                         <h1 class="dk-hero-title reveal" id="dk-hero-title" style="--delay:.05s">Order flow,<br><em>made clear.</em></h1>
                         <p class="dk-hero-lede reveal" style="--delay:.1s">DapurKu is an Android business app for food-service teams. It brings orders, live inventory, and daily numbers into one calm, manageable workflow — even when service is at its busiest. Start with <span class="dk-hero-highlight">100 free tokens</span> to try the app before you add credits.</p>
                         <div class="d-flex flex-column flex-sm-row gap-3 reveal" style="--delay:.15s">
-                            <a class="btn btn-brand" href="https://dapurku-c8c8a.web.app/" target="_blank" rel="noopener noreferrer" data-dapurku-start>Start using DapurKu <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+                            <a class="btn btn-brand" href="https://dapurku-c8c8a.web.app/" target="_blank" rel="noopener noreferrer" data-dapurku-start><span class="dk-start-label">Start using DapurKu</span> <svg class="icon" aria-hidden="true"><use class="dk-start-icon" href="#icon-arrow-right"></use></svg></a>
                             <a class="btn btn-outline-brand" href="../../index.html#work-dapurku">Back to portfolio <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                         </div>
                         <div class="dk-stat-strip reveal" style="--delay:.2s">
@@ -432,7 +433,7 @@
                             <p class="reveal" style="--delay:.06s">Open the web app to see how orders, inventory, and analytics fit together in a real service flow — or, on Android, download the app and run it right from your phone. Start with 100 free tokens and add credits only when you need them.</p>
                         </div>
                         <div class="col-lg-5 dk-contact-actions reveal" style="--delay:.1s">
-                            <a class="btn btn-brand dk-btn-light" href="https://dapurku-c8c8a.web.app/" target="_blank" rel="noopener noreferrer" data-dapurku-start>Start using DapurKu <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                            <a class="btn btn-brand dk-btn-light" href="https://dapurku-c8c8a.web.app/" target="_blank" rel="noopener noreferrer" data-dapurku-start><span class="dk-start-label">Start using DapurKu</span> <svg class="icon" aria-hidden="true"><use class="dk-start-icon" href="#icon-arrow-up-right"></use></svg></a>
                             <a class="text-link text-link--light" href="../../index.html#work-dapurku">Back to the portfolio <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg></a>
                         </div>
                     </div>
@@ -492,6 +493,19 @@
             </div>
         </div>
     </footer>
+
+    <!-- Android download status -->
+    <div class="modal fade" id="dapurku-download-modal" tabindex="-1" aria-labelledby="dapurku-download-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content dk-download-modal">
+                <div class="modal-body text-center p-4">
+                    <div class="spinner-border dk-download-spinner" role="status"><span class="visually-hidden">Loading…</span></div>
+                    <h2 class="dk-download-title h4 mt-3 mb-2" id="dapurku-download-title">Preparing your download</h2>
+                    <p class="dk-download-copy mb-0">The latest DapurKu .apk is starting now. Keep this page open for a moment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Bootstrap JS + site behaviour -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

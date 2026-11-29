@@ -794,6 +794,32 @@
 }
 
 /* --------------------------------------------------------------------------
+   Android download status modal
+   -------------------------------------------------------------------------- */
+
+.dk-page .dk-download-modal {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 40px 80px -40px rgba(67, 12, 5, 0.55);
+}
+
+.dk-page .dk-download-spinner {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--dk-orange-deep);
+}
+
+.dk-page .dk-download-title {
+    color: var(--ink);
+}
+
+.dk-page .dk-download-copy {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 

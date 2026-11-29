@@ -229,14 +229,34 @@
 
     if (dapurkuStartLinks.length) {
         var isAndroid = /Android/i.test(navigator.userAgent);
+        var downloadModalEl = document.getElementById('dapurku-download-modal');
+        var downloadModalTimer;
+
+        var showDownloadModal = function () {
+            if (!downloadModalEl || !window.bootstrap || !window.bootstrap.Modal) return;
+
+            var modal = window.bootstrap.Modal.getOrCreateInstance(downloadModalEl);
+            window.clearTimeout(downloadModalTimer);
+            modal.show();
+            downloadModalTimer = window.setTimeout(function () {
+                modal.hide();
+            }, 3000);
+        };
 
         dapurkuStartLinks.forEach(function (link) {
             if (isAndroid) {
+                var label = link.querySelector('.dk-start-label');
+                var icon = link.querySelector('.dk-start-icon');
+
+                if (label) label.textContent = 'Download latest .apk';
+                if (icon) icon.setAttribute('href', '#icon-download');
+
                 link.setAttribute('href', 'app/DapurKu.apk');
                 link.setAttribute('download', 'DapurKu.apk');
                 link.removeAttribute('target');
                 link.removeAttribute('rel');
-                link.setAttribute('aria-label', 'Download the DapurKu Android app');
+                link.setAttribute('aria-label', 'Download the latest DapurKu .apk');
+                link.addEventListener('click', showDownloadModal);
             } else {
                 link.setAttribute('aria-label', 'Open DapurKu in a new tab');
             }
