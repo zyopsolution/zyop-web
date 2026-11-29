@@ -1,0 +1,2 @@
+# Keep only the APK referenced by the DapurKu page.
+products/dapurku/app/DapurKu_*.apk

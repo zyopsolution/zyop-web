@@ -141,6 +141,27 @@
     font-weight: 650;
 }
 
+.dk-page .dk-hero-highlight {
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: rgba(249, 115, 22, 0.12);
+    color: var(--dk-orange-deep);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dk-page .dk-stat.dk-stat--feature {
+    margin: -0.65rem -0.5rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(249, 115, 22, 0.28);
+    border-radius: 14px;
+    background: rgba(249, 115, 22, 0.09);
+}
+
+.dk-page .dk-stat--feature span {
+    color: var(--dk-orange-deep);
+}
+
 /* Hero artwork */
 
 .dk-page .dk-art {
@@ -205,26 +226,36 @@
     box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.18);
 }
 
-.dk-page .dk-art-word {
+.dk-page .dk-art-brand {
     position: relative;
     z-index: 2;
-    margin-top: 1.7rem;
-    color: var(--paper);
-    font-family: var(--serif);
-    font-size: clamp(3.2rem, 7vw, 5rem);
-    font-weight: 500;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
+    display: grid;
+    place-items: center;
+    width: clamp(7rem, 16vw, 10.5rem);
+    aspect-ratio: 1;
+    margin: 1.5rem auto 1.6rem;
+    padding: 0.85rem;
+    border-radius: 24px;
+    background: var(--paper);
+    box-shadow: 0 22px 45px -24px rgba(67, 12, 5, 0.85);
+}
+
+.dk-page .dk-art-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .dk-page .dk-art-sub {
     position: relative;
     z-index: 2;
-    margin: 0.7rem 0 1.4rem;
+    margin: 0 0 1.4rem;
     color: var(--dk-orange-soft);
     font-size: 0.6rem;
     font-weight: 800;
     letter-spacing: 0.18em;
+    text-align: center;
     text-transform: uppercase;
 }
 

@@ -223,6 +223,61 @@
     }
 
     /* ------------------------------------------------------------------
+       DapurKu start links — Android downloads the APK, others open the web app
+       ------------------------------------------------------------------ */
+    var dapurkuStartLinks = document.querySelectorAll('[data-dapurku-start]');
+
+    if (dapurkuStartLinks.length) {
+        var isAndroid = /Android/i.test(navigator.userAgent);
+
+        dapurkuStartLinks.forEach(function (link) {
+            if (isAndroid) {
+                link.setAttribute('href', 'app/DapurKu.apk');
+                link.setAttribute('download', 'DapurKu.apk');
+                link.removeAttribute('target');
+                link.removeAttribute('rel');
+                link.setAttribute('aria-label', 'Download the DapurKu Android app');
+            } else {
+                link.setAttribute('aria-label', 'Open DapurKu in a new tab');
+            }
+        });
+    }
+
+    /* ------------------------------------------------------------------
+       DapurKu live usage stats
+       ------------------------------------------------------------------ */
+    var usageOrders = document.getElementById('usage-orders');
+    var usageUsers = document.getElementById('usage-users');
+
+    if (usageOrders && usageUsers) {
+        var loadUsageStats = async function () {
+            try {
+                var response = await fetch(
+                    'https://asia-southeast1-dapurku-c8c8a.cloudfunctions.net/getUsageStats',
+                    { cache: 'no-store' }
+                );
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+
+                var data = await response.json();
+                if (!data.ok) throw new Error(data.error || 'Invalid response');
+
+                var orders = Number(data.totalOrders);
+                var users = Number(data.totalUsers);
+                if (!Number.isFinite(orders) || !Number.isFinite(users)) throw new Error('Invalid response');
+
+                usageOrders.textContent = orders.toLocaleString();
+                usageUsers.textContent = users.toLocaleString();
+            } catch (error) {
+                console.warn('Could not load DapurKu usage stats:', error);
+                // Keep the neutral placeholder visible if the request fails.
+            }
+        };
+
+        loadUsageStats();
+        window.setInterval(loadUsageStats, 60000);
+    }
+
+    /* ------------------------------------------------------------------
        Footer year
        ------------------------------------------------------------------ */
     var year = document.getElementById('year');
