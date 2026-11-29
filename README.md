@@ -13,6 +13,7 @@ products/dapurku/app/        Optional DapurKu Android APK for the download butto
 404.html                    Branded not-found page
 assets/css/styles.css       Brand theme and custom components
 assets/css/dapuku.css       DapurKu page accents (scoped to .dk-page)
+assets/image/og-dapurku.jpg  DapurKu social share preview image
 assets/js/main.js           Navigation, reveal animations, form, clipboard
 assets/image/               Logo, favicons, app icons, Open Graph cover
 robots.txt                  Crawler rules
